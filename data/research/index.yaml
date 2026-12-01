@@ -1,4 +1,5 @@
 generated: '2026-10-06'
+recheck: '2026-12-01'
 vendors:
 - slug: babel-street
   name: Babel Street
@@ -6,8 +7,8 @@ vendors:
   category: Social media / web intelligence
   customers_status: documented
   customers_count: 2
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen;
+    Daniel's Law holding not verified)
   red_flags_count: 0
   schema_version: '1.2'
   file: vendors/babel-street.yaml
@@ -27,8 +28,9 @@ vendors:
   hq: United Kingdom
   category: Brand / digital risk / social listening
   customers_status: documented
-  customers_count: 4
-  sanctions_summary: REVIEW REQUIRED — possible list hit
+  customers_count: 5
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen;
+    Cision/precision partials unrelated)
   red_flags_count: 0
   schema_version: '1.2'
   file: vendors/brandwatch.yaml
@@ -48,10 +50,9 @@ vendors:
   hq: USA
   category: Investigation / web intelligence
   customers_status: documented
-  customers_count: 1
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
-  red_flags_count: 2
+  customers_count: 17
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen)
+  red_flags_count: 3
   schema_version: '1.2'
   file: vendors/cobwebs-technologies-penlink.yaml
 - slug: confidion-sentry
@@ -81,9 +82,8 @@ vendors:
   hq: USA
   category: Social media / web intelligence
   customers_status: documented
-  customers_count: 2
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
+  customers_count: 3
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen)
   red_flags_count: 0
   schema_version: '1.2'
   file: vendors/dataminr.yaml
@@ -167,8 +167,8 @@ vendors:
   hq: Germany
   category: Investigation / link analysis
   customers_status: documented
-  customers_count: 7
-  sanctions_summary: clear (no public hit identified; re-screen before procurement)
+  customers_count: 9
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen)
   red_flags_count: 0
   schema_version: '1.2'
   file: vendors/maltego.yaml
@@ -198,10 +198,9 @@ vendors:
   name: OSINT Industries
   hq: United Kingdom
   category: People / identity search
-  customers_status: none_publicly_documented
-  customers_count: 0
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
+  customers_status: documented
+  customers_count: 2
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen)
   red_flags_count: 0
   schema_version: '1.2'
   file: vendors/osint-industries.yaml
@@ -210,9 +209,8 @@ vendors:
   hq: USA
   category: Investigation / analytics platform
   customers_status: documented
-  customers_count: 2
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
+  customers_count: 3
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen)
   red_flags_count: 1
   schema_version: '1.2'
   file: vendors/palantir-gotham-foundry.yaml
@@ -243,8 +241,9 @@ vendors:
   hq: USA
   category: Geospatial / imagery
   customers_status: documented
-  customers_count: 3
-  sanctions_summary: REVIEW REQUIRED — possible list hit
+  customers_count: 4
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen;
+    Planet partials unrelated)
   red_flags_count: 0
   schema_version: '1.2'
   file: vendors/planet.yaml
@@ -254,9 +253,9 @@ vendors:
   category: Social media / web intelligence
   customers_status: none_publicly_documented
   customers_count: 0
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
-  red_flags_count: 1
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen;
+    JSC NPP Pulsar unrelated)
+  red_flags_count: 2
   schema_version: '1.2'
   file: vendors/pulsar-platform.yaml
 - slug: recorded-future
@@ -285,10 +284,9 @@ vendors:
   name: Sayari Graph
   hq: USA
   category: People / corporate intelligence
-  customers_status: none_publicly_documented
-  customers_count: 0
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
+  customers_status: documented
+  customers_count: 5
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen)
   red_flags_count: 0
   schema_version: '1.2'
   file: vendors/sayari-graph.yaml
@@ -330,8 +328,8 @@ vendors:
   category: Social media / web intelligence
   customers_status: none_publicly_documented
   customers_count: 0
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen;
+    Trusterity included)
   red_flags_count: 1
   schema_version: '1.2'
   file: vendors/social-links.yaml
@@ -352,9 +350,8 @@ vendors:
   category: People / identity search
   customers_status: none_publicly_documented
   customers_count: 0
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
-  red_flags_count: 2
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen)
+  red_flags_count: 3
   schema_version: '1.2'
   file: vendors/spokeo.yaml
 - slug: spycloud
@@ -383,10 +380,9 @@ vendors:
   name: Vantor (formerly Maxar Intelligence)
   hq: USA
   category: Geospatial / imagery
-  customers_status: none_publicly_documented
-  customers_count: 0
-  sanctions_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK
-    dumps; re-screen be
+  customers_status: documented
+  customers_count: 1
+  sanctions_summary: clear (no exact match on 2026-12-01 OFAC/EU/UK/UN screen)
   red_flags_count: 0
   schema_version: '1.2'
   file: vendors/vantor-formerly-maxar-intelligence.yaml

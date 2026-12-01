@@ -154,6 +154,9 @@ press_sentiment:
   - text: Rebrand/Tensorglobe launch press
     source: https://www.vantor.com/
     confidence: Medium
+  - text: 'SatNews reported on 3 Nov 2026 that, in a field demonstration in late October 2026, Vantor delivered imagery to Ukrainian frontline forces within seven minutes of tasking. This is a reported demonstration, not a published procurement award. A SpaceNews tag page was also cited in the recheck notes: https://spacenews.com/tag/vantor/'
+    source: https://satnews.com/2026/11/03/vantor-cuts-satellite-imagery-delivery-time-to-seven-minutes-in-ukrainian-field-demonstration/
+    confidence: Medium
   negative:
   - text: None material identified
     source: https://www.vantor.com/
@@ -162,10 +165,10 @@ press_sentiment:
   score:
     value: 3
     confidence: Low
-    rationale: Anecdotal.
+    rationale: Score unchanged on 2026-12-01. The Ukraine field-demonstration report was added as press, not as a contract value.
     sources:
-    - https://www.vantor.com/
-    last_verified: '2026-10-06'
+    - https://satnews.com/2026/11/03/vantor-cuts-satellite-imagery-delivery-time-to-seven-minutes-in-ukrainian-field-demonstration/
+    last_verified: '2026-12-01'
 opsec_risks:
   query_logging:
     text: Tasking OPSEC for sensitive targets
@@ -186,8 +189,8 @@ opsec_risks:
   - Contract OPSEC
   jurisdiction_sanctions_exposure:
     note: See extras
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -269,26 +272,33 @@ extras:
       source: https://www.businesswire.com/news/home/20251001760322/en/Vantor-Rebrands-from-Maxar-Intelligence-Unveils-AI-Powered-Platform
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Vantor
       - Vantor Inc
       - Maxar Intelligence
       - Maxar Technologies
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      - Advent International
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of Vantor, Maxar, and owner Advent International: normalised exact-name match,
+        with whole-word partial matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded
+        2026-12-01), EU FSF consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov
+        2026; legacy OFSI ConList download not available), UN consolidated XML (generated 1 Dec 2026). No exact
+        match. List-based screening, not a counsel opinion. No ownership change was found; still an Advent portfolio company.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
       notes: ''
       raw_hits: {}
 red_flags: []
@@ -298,11 +308,18 @@ gaps:
 meta:
   schema_version: '1.2'
   slug: vantor-formerly-maxar-intelligence
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
+  recheck_note: Monthly recheck 2026-12-01 — Ukraine imagery demonstration
 known_customers:
-  status: none_publicly_documented
-  customers: []
-  research_notes: Maxar/Vantor defense customers widely assumed; named post-rebrand public case studies not captured
-    this pass—recommend USAspending search for Maxar/Vantor awards in diligence.
-  last_checked: '2026-10-06'
+  status: documented
+  customers:
+  - customer_name: Ukrainian armed forces (field demonstration)
+    sector: defense
+    country: Ukraine
+    evidence_type: credible_press
+    date: '2026-11-03'
+    source_url: https://satnews.com/2026/11/03/vantor-cuts-satellite-imagery-delivery-time-to-seven-minutes-in-ukrainian-field-demonstration/
+    notes: 'Press report of a late-October 2026 field demonstration, published 2–3 Nov 2026. SatNews reported that Vantor delivered imagery to Ukrainian frontline forces within seven minutes of tasking. Company/press evidence of a delivery, not a procurement-award record. Ownership unchanged (Advent International).'
+  research_notes: '2026-12-01 recheck. This is the first named post-rebrand customer captured here, and it is a field demonstration rather than a contract notice. Older Maxar awards were not re-searched on USAspending in this pass.'
+  last_checked: '2026-12-01'
