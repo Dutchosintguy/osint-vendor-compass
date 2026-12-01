@@ -156,14 +156,17 @@ press_sentiment:
   - text: People-search industry privacy criticisms (general)
     source: https://www.spokeo.com/
     confidence: Medium
+  - text: 'Bloomberg Law reported on 10 Nov 2026 that a court gave preliminary (initial) approval to a $10 million class settlement in Kellman v. Spokeo, Inc. (N.D. Cal., filed 2021). The reported claims are state right-of-publicity claims about "teaser" profiles, with nine state subclasses. The settlement agreement was reported as filed on 14 Jul 2026. The claims are allegations. No admission by Spokeo was reported. Final approval was not reported in the sources used for this recheck. Law.com reported the settlement filing on 24 Jul 2026: https://www.law.com/therecorder/2026/07/24/spokeo-reaches-10m-settlement-with-plaintiffs-in-data-privacy-class-action-/'
+    source: https://news.bloomberglaw.com/litigation/spokeo-reaches-10-million-deal-in-suit-over-teaser-profiles
+    confidence: High
   social_themes: Consumer-known
   score:
     value: 3
     confidence: Low
-    rationale: Not a systematic sentiment study.
+    rationale: Score unchanged on 2026-12-01. The Kellman settlement was added as a privacy-litigation data point. Wording stays at the level of the court reports.
     sources:
-    - https://www.spokeo.com/
-    last_verified: '2026-10-06'
+    - https://news.bloomberglaw.com/litigation/spokeo-reaches-10-million-deal-in-suit-over-teaser-profiles
+    last_verified: '2026-12-01'
 opsec_risks:
   query_logging:
     text: Consumer SaaS typically logs searches—poor OPSEC for covert LE without controls
@@ -185,8 +188,8 @@ opsec_risks:
   - Review subprocessors
   jurisdiction_sanctions_exposure:
     note: Full section at extras.jurisdiction_sanctions_exposure (company-level only).
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -209,9 +212,9 @@ extras:
     confidence: Medium
   certifications: unknown
   legal_regulatory_actions:
-    text: Sector litigation risk possible—monitor
-    source: https://www.spokeo.com/
-    confidence: Low
+    text: 'Kellman v. Spokeo, Inc. (N.D. Cal., filed 2021). Bloomberg Law reported on 10 Nov 2026 that the court gave preliminary approval to a $10 million class settlement over teaser profiles (state right-of-publicity claims, nine state subclasses). The settlement agreement was reported as filed on 14 Jul 2026. Claims are allegations, and no admission was reported. Final approval was not in the sources used here. A hearing date for final approval was not recorded.'
+    source: https://news.bloomberglaw.com/litigation/spokeo-reaches-10-million-deal-in-suit-over-teaser-profiles
+    confidence: High
   api_integrations:
     text: Business API via sales
     source: https://www.spokeo.com/
@@ -266,29 +269,36 @@ extras:
       source: https://www.spokeo.com/
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Spokeo
       - Spokeo Inc
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of legal and trade names: normalised exact-name match, with whole-word partial
+        matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01), EU FSF
+        consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026; legacy OFSI
+        ConList download not available), UN consolidated XML (generated 1 Dec 2026). No exact match. List-based
+        screening, not a counsel opinion.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
       notes: ''
       raw_hits: {}
 red_flags:
 - Weak OPSEC for sensitive investigations
 - EU GDPR mismatch
+- Kellman v. Spokeo — $10 million class settlement over teaser profiles, preliminary approval reported 10 Nov 2026; final approval not recorded; no admission reported
 gaps:
 - DPA deep-read
 - Cert PDF verification
@@ -296,11 +306,12 @@ gaps:
 meta:
   schema_version: '1.2'
   slug: spokeo
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
+  recheck_note: Monthly recheck 2026-12-01 — Kellman preliminary settlement
 known_customers:
   status: none_publicly_documented
   customers: []
   research_notes: Consumer product; no enterprise named case studies sought/found appropriate for B2B customer list
-    this pass.
-  last_checked: '2026-10-06'
+    this pass. The 2026-12-01 recheck did not add a customer.
+  last_checked: '2026-12-01'

@@ -230,8 +230,8 @@ opsec_risks:
     last_verified: '2026-10-06'
   jurisdiction_sanctions_exposure:
     note: Full structured section at extras.jurisdiction_sanctions_exposure (company-level only; no employee nationalities).
-    result_summary: clear (no public hit identified; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
 extras:
   data_ethics_legality:
     text: Publicly emphasizes ethical sales vetting and embargo compliance
@@ -308,21 +308,31 @@ extras:
       source: https://www.maltego.com/maltego-faq/
       confidence: Medium
     sanctions_screening:
-      eu: no match found in this review (company name Maltego Technologies GmbH)
-      un: no match found in this review
-      ofac_sdn: no match found in this review
-      uk: no match found in this review
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Maltego Technologies GmbH
       - Maltego
-      screening_date: '2026-10-06'
-      method: Web search of official list portals / secondary checkers for exact company name; not a formal counsel
-        opinion.
+      - Charlesbank
+      - Charlesbank Capital Partners
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of the company and its PE owner: normalised exact-name match, with whole-word
+        partial matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01), EU
+        FSF consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026; legacy OFSI
+        ConList download not available), UN consolidated XML (generated 1 Dec 2026). No exact match. List-based
+        screening, not a counsel opinion. Replaces the lighter 2026-10-06 portal check.'
       sources:
-      - https://www.maltego.com/maltego-faq/
       - https://sanctionssearch.ofac.treas.gov/
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
+      - https://www.gov.uk/government/publications/the-uk-sanctions-list
+      - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
       confidence: Medium
-      result: clear (no public hit identified; re-screen before procurement)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
 red_flags: []
 gaps:
 - Exact SaaS data residency regions
@@ -330,7 +340,8 @@ gaps:
 - Systematic review-site n-size sentiment
 meta:
   slug: maltego
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
+  recheck_note: Monthly recheck 2026-12-01 — vendor-documented customers added
   signoff_status: approved
   schema_version: '1.2'
 known_customers:
@@ -386,6 +397,19 @@ known_customers:
     source_url: https://www.contractsfinder.service.gov.uk/notice/98fe515b-6346-4506-8e13-0072aeec8acb
     notes: G-Cloud call-off Maltego licenses awarded to Brookcourt Solutions Ltd; buyer contact @energysecurity.gov.uk;
       value £44,357.
-  research_notes: Also UK Contracts Finder award for Maltego licenses via Brookcourt Solutions (buyer agency name
-    in notice—verify on Contracts Finder). Dow 30 claim is aggregate, not named list.
-  last_checked: '2026-10-06'
+  - customer_name: Prescient
+    sector: corporate
+    country: unknown
+    evidence_type: conference_talk
+    date: '2026-11-10'
+    source_url: https://www.maltego.com/webinars/on-demand-how-modern-investigations-evolve-beyond-the-first-questions/
+    notes: 'Vendor content. A Maltego webinar dated 10 Nov 2026 describes Prescient, an investigations firm, as a long-time customer. Not independently verified in this recheck. Country was not stated.'
+  - customer_name: Indian government cyber investigation unit (unnamed)
+    sector: government
+    country: India
+    evidence_type: case_study
+    date: '2026-11-13'
+    source_url: https://www.maltego.com/blog/case-study-clarity-across-complex-cyber-investigations-with-maltego/
+    notes: 'Vendor case study, 13 Nov 2026. The unit is not named. The write-up describes use of Maltego Graph and Data Pass. Company content, not independently verified. No individual staff are named here.'
+  research_notes: '2026-12-01 recheck added Prescient and an unnamed Indian government cyber unit from Maltego''s own webinar and case study. Both are company content. A desktop release note from the same research pass was left in the recheck log and was not added as a product claim. Dow 30 claim remains aggregate, not a named list.'
+  last_checked: '2026-12-01'

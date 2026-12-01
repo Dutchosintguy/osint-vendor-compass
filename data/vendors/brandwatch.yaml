@@ -38,7 +38,7 @@ overview_360:
     value: SaaS
     source: https://www.brandwatch.com/
     confidence: Medium
-  notable_status: Volume-led social listening; more marketing than investigative OSINT
+  notable_status: 'Volume-led social listening; more marketing than investigative OSINT. In February 2026 a Brandwatch and Blackbird.AI consortium said NATO had selected it for an information environment assessment capability (vendor press release).'
   score:
     value: 3
     confidence: Medium
@@ -185,8 +185,8 @@ opsec_risks:
   - Contractual OPSEC clauses
   jurisdiction_sanctions_exposure:
     note: See extras.jurisdiction_sanctions_exposure
-    result_summary: clear — prior 'REVIEW REQUIRED' was a false positive (unrelated list entries)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; prior REVIEW REQUIRED was a false positive; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -267,11 +267,13 @@ extras:
       source: https://www.brandwatch.com/
       confidence: Medium
     sanctions_screening:
-      eu: no whole-word match for screened vendor/parent legal names in EU FSF XML (2026-10-06 dump)
-      un: no whole-word match in UN consolidated XML (downloaded 2026-10-06)
-      ofac_sdn: no whole-word match for screened vendor/parent legal names on OFAC SDN / consolidated non-SDN (2026-10-06
-        dump)
-      uk: no whole-word match for screened vendor/parent legal names on UK OFSI list (2026-10-06 dump)
+      eu: no exact-name match for Brandwatch or Cision in the EU consolidated XML generated 27 Nov 2026. Partial hits
+        were the word précision inside unrelated names after accent stripping.
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match for Brandwatch, Cision, or Platinum Equity in OFAC SDN, ALT, and non-SDN lists
+        downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Brandwatch
       - Brandwatch GmbH
@@ -280,17 +282,22 @@ extras:
       - Cision Ltd
       - Cision US Inc
       - Platinum Equity
-      screening_date: '2026-10-06'
-      method: 'Re-screen after false-positive review: whole-word / token boundary matching against local OFAC SDN
-        + cons, UK OFSI ConList, EU FSF XML, and UN consolidated XML. Not legal advice.'
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of Brandwatch, Cision, and Platinum Equity: normalised exact-name match, with
+        whole-word partial matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded
+        2026-12-01), EU FSF XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026), UN
+        consolidated XML (generated 1 Dec 2026). Exact-name result clear. Not legal advice. The 2026-10-06
+        false-positive review is kept below.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
       - https://scsanctions.un.org/resources/xml/en/consolidated.xml
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       confidence: High
-      result: clear — prior 'REVIEW REQUIRED' was a false positive (unrelated list entries)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; prior REVIEW REQUIRED was a false positive; re-screen before procurement)
       false_positive_analysis:
         prior_flag_reason: Naive substring match on parent name 'Cision' matched inside unrelated tokens such as
           English/French 'PRECISION' / 'PRÉCISION' on OFAC/EU lists (e.g. China National PreCISION Machinery; A.E.
@@ -302,10 +309,11 @@ extras:
         - list: EU FSF
           entry: French aliases containing 'précision' (machinery institutes)
           related_to_vendor: false
+        - list: EU FSF (2026-12-01 partial)
+          entry: The word précision inside unrelated Russian entity names after accent stripping
+          related_to_vendor: false
         verdict: false_positive
-        reasoning: Brandwatch and Cision (PR/media software group owned by Platinum Equity affiliate since Jan 2020;
-          Brandwatch acquired by Cision Jun 2021) do not appear as designated parties. Substring 'Cision' inside
-          'Precision' is not a designation of Cision Ltd/Brandwatch.
+        reasoning: 'Brandwatch and Cision (PR/media software group owned by a Platinum Equity affiliate since Jan 2020; Brandwatch acquired by Cision Jun 2021) had no exact-name hit on the 2026-12-01 screen. EU partial hits on précision are not Cision.'
       owners_parents_screened:
       - name: Cision / Cision Ltd
         result: clear (false positive on PRECISION)
@@ -314,7 +322,6 @@ extras:
         result: clear — no whole-word hit
         source: https://www.platinumequity.com/news/platinum-equity-completes-2-7-billion-acquisition-of-cision/
       raw_hits: {}
-      recheck_date: '2026-10-06'
 red_flags: []
 gaps:
 - DPA
@@ -323,9 +330,9 @@ gaps:
 meta:
   schema_version: '1.2'
   slug: brandwatch
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
-  recheck_note: Sanctions false-positive cleared 2026-10-06
+  recheck_note: Sanctions false-positive cleared 2026-10-06; reconfirmed 2026-12-01. NATO consortium customer added.
 known_customers:
   status: documented
   customers:
@@ -355,5 +362,12 @@ known_customers:
     date: unknown
     source_url: https://www.casestudies.com/company/brandwatch/case-study/how-nestle-discovers-digital-consumer-insights-with-brandwatch
     notes: Secondary case-study aggregator; prefer Brandwatch primary if available.
-  research_notes: Public case studies/procurement.
-  last_checked: '2026-10-06'
+  - customer_name: NATO
+    sector: defense
+    country: international
+    evidence_type: press_release
+    date: '2026-02-10'
+    source_url: https://www.eqs-news.com/news/corporate/brandwatch-and-blackbird-ai-consortium-selected-by-nato-to-deliver-information-environment-assessment-capability/611b1779-abc9-4fa5-b019-bfe15d4c7557_en
+    notes: 'Vendor/consortium press release via EQS, 10 Feb 2026. Brandwatch and Blackbird.AI said NATO selected their consortium to deliver an information environment assessment capability. Not an independent procurement record. Blackbird.AI is a consortium partner, not recorded here as Brandwatch''s parent.'
+  research_notes: '2026-12-01 recheck added the NATO consortium announcement. It predates the 2026-10-06 profile and was missing. Evidence is the companies'' press release.'
+  last_checked: '2026-12-01'

@@ -154,17 +154,17 @@ press_sentiment:
     source: https://www.babelstreet.com/
     confidence: Medium
   negative:
-  - text: None material identified
-    source: https://www.babelstreet.com/
+  - text: 'Atlas Data Privacy Corp. v. Babel Street, Inc., New Jersey Superior Court, Essex County, docket ESX-L-7260-24. An opinion was filed on 9 Jul 2026. The case is Daniel''s Law litigation. The opinion PDF was not retrieved in this recheck (the court host returned 403), and the research notes do not state the holding. This entry records the case and the opinion date only. It does not state who prevailed.'
+    source: https://www.njcourts.gov/system/files/court-opinions/2026/ESX-L-7260-24.PDF
     confidence: Medium
   social_themes: Gov-oriented
   score:
     value: 3
     confidence: Low
-    rationale: Anecdotal.
+    rationale: Score unchanged on 2026-12-01. The Daniel's Law case was added without a holding, because the opinion was not read.
     sources:
-    - https://www.babelstreet.com/
-    last_verified: '2026-10-06'
+    - https://www.njcourts.gov/system/files/court-opinions/2026/ESX-L-7260-24.PDF
+    last_verified: '2026-12-01'
 opsec_risks:
   query_logging:
     text: Enterprise SaaS—assume query logging unless contracted otherwise
@@ -185,8 +185,8 @@ opsec_risks:
   - Contractual OPSEC clauses
   jurisdiction_sanctions_exposure:
     note: See extras.jurisdiction_sanctions_exposure
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -209,9 +209,9 @@ extras:
     confidence: Medium
   certifications: unknown
   legal_regulatory_actions:
-    text: unknown
-    source: https://www.babelstreet.com/
-    confidence: Low
+    text: 'Atlas Data Privacy Corp. v. Babel Street, Inc. (NJ Superior Court, Essex, ESX-L-7260-24). Opinion filed 9 Jul 2026. Daniel''s Law litigation. The disposition was not verified: the opinion PDF could not be downloaded in this pass, and the research notes do not state the outcome. Do not treat this line as a win, loss, or settlement.'
+    source: https://www.njcourts.gov/system/files/court-opinions/2026/ESX-L-7260-24.PDF
+    confidence: Medium
   api_integrations:
     text: Enterprise integrations
     source: https://www.babelstreet.com/
@@ -266,24 +266,30 @@ extras:
       source: https://www.babelstreet.com/
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Babel Street
       - Babel Street Inc
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of legal and trade names: normalised exact-name match, with whole-word partial
+        matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01), EU FSF
+        consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026; legacy OFSI
+        ConList download not available), UN consolidated XML (generated 1 Dec 2026). No exact match. List-based
+        screening, not a counsel opinion.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
       notes: ''
       raw_hits: {}
 red_flags: []
@@ -291,11 +297,13 @@ gaps:
 - DPA
 - Cert PDFs
 - References
+- Holding in Atlas Data Privacy v. Babel Street (opinion filed 9 Jul 2026) — PDF not retrieved
 meta:
   schema_version: '1.2'
   slug: babel-street
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
+  recheck_note: Monthly recheck 2026-12-01 — Daniel's Law case recorded; holding not verified
 known_customers:
   status: documented
   customers:
@@ -313,5 +321,5 @@ known_customers:
     date: '2024-05-02'
     source_url: https://www.babelstreet.com/resources/case-studies
     notes: Hamas ORBAT analysis case study; further ISW Syria piece Dec 2025 listed.
-  research_notes: Compiled from vendor case studies, press, and/or procurement notices.
-  last_checked: '2026-10-06'
+  research_notes: Compiled from vendor case studies, press, and/or procurement notices. No customer change on 2026-12-01.
+  last_checked: '2026-12-01'
