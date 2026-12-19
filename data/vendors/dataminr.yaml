@@ -38,7 +38,7 @@ overview_360:
     value: SaaS alerts
     source: https://www.dataminr.com/
     confidence: Medium
-  notable_status: Real-time event detection leader; $475M raise 2021
+  notable_status: 'Real-time event detection leader; $475M raise 2021. On 21 Oct 2025 Dataminr announced an intent to acquire ThreatConnect; closing was not confirmed in the 2026-12-01 recheck. On 26 Aug 2026 the company announced a $318 million US Department of War contract for First Alert Advanced. That figure is company-announced, not confirmed here on a procurement portal.'
   score:
     value: 3
     confidence: Medium
@@ -138,20 +138,27 @@ financial_health:
   public_financials: unknown
   revenue_band: unknown
   risk_notes:
-    text: unknown
-    source: https://www.dataminr.com/
-    confidence: Low
+    text: 'Two company announcements were missing from the prior profile. Dataminr said on 21 Oct 2025 that it intended to acquire ThreatConnect. This recheck did not confirm that the deal has closed. Dataminr said on 26 Aug 2026 that it was awarded a $318 million US Department of War contract for First Alert Advanced. The value is the company''s figure. It was not matched to a procurement-portal record in this pass.'
+    source: https://www.dataminr.com/press/announcement/dataminr-launches-first-alert-advanced-awarded-dow-contract/
+    confidence: Medium
   score:
     value: 2
     confidence: Low
-    rationale: Limited financials.
+    rationale: Score unchanged. The contract and the unconfirmed ThreatConnect announcement were added as company statements, not as audited financials.
     sources:
-    - https://www.dataminr.com/
-    last_verified: '2026-10-06'
+    - https://www.dataminr.com/press/announcement/dataminr-launches-first-alert-advanced-awarded-dow-contract/
+    - https://www.dataminr.com/press/announcement/dataminr-to-acquire-threatconnect/
+    last_verified: '2026-12-01'
 press_sentiment:
   positive:
   - text: Major funding press
     source: https://www.dataminr.com/
+    confidence: Medium
+  - text: 'Company announcement, 26 Aug 2026: Dataminr said it launched First Alert Advanced and was awarded a $318 million US Department of War contract. Treat the value as a company claim until a procurement record is checked.'
+    source: https://www.dataminr.com/press/announcement/dataminr-launches-first-alert-advanced-awarded-dow-contract/
+    confidence: Medium
+  - text: 'Company announcement, 21 Oct 2025: Dataminr said it would acquire ThreatConnect. Closing was not confirmed as of the 2026-12-01 recheck.'
+    source: https://www.dataminr.com/press/announcement/dataminr-to-acquire-threatconnect/
     confidence: Medium
   negative:
   - text: None material identified
@@ -161,10 +168,10 @@ press_sentiment:
   score:
     value: 3
     confidence: Low
-    rationale: Anecdotal.
+    rationale: Score unchanged on 2026-12-01. Company announcements on ThreatConnect and the Department of War contract were added and labeled as company statements.
     sources:
-    - https://www.dataminr.com/
-    last_verified: '2026-10-06'
+    - https://www.dataminr.com/press/announcement/dataminr-launches-first-alert-advanced-awarded-dow-contract/
+    last_verified: '2026-12-01'
 opsec_risks:
   query_logging:
     text: Alert SaaS logs customer configurations; query OPSEC less relevant than watchlist OPSEC
@@ -185,8 +192,8 @@ opsec_risks:
   - Contractual OPSEC clauses
   jurisdiction_sanctions_exposure:
     note: See extras.jurisdiction_sanctions_exposure
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -267,24 +274,31 @@ extras:
       source: https://en.wikipedia.org/wiki/Dataminr
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Dataminr
       - Dataminr Inc
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of Dataminr legal and trade names: normalised exact-name match, with whole-word
+        partial matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01),
+        EU FSF consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026; legacy
+        OFSI ConList download not available), UN consolidated XML (generated 1 Dec 2026). No exact match.
+        List-based screening, not a counsel opinion. ThreatConnect was not added to the screened names because
+        closing was not confirmed and the recheck notes do not list it among the names screened.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
       notes: ''
       raw_hits: {}
 red_flags: []
@@ -295,7 +309,8 @@ gaps:
 meta:
   schema_version: '1.2'
   slug: dataminr
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
+  recheck_note: Monthly recheck 2026-12-01 — Department of War contract claim and unconfirmed ThreatConnect deal
   signoff_status: approved
 known_customers:
   status: documented
@@ -314,5 +329,12 @@ known_customers:
     date: 2024-11
     source_url: https://www.contractsfinder.service.gov.uk/notice/6926dc97-dd79-4e69-af55-a08ddec7a584
     notes: Contracts Finder award £30,000 for horizon scanning tool.
-  research_notes: Compiled from vendor case studies, press, and/or procurement notices.
-  last_checked: '2026-10-06'
+  - customer_name: US Department of War
+    sector: defense
+    country: USA
+    evidence_type: press_release
+    date: '2026-08-26'
+    source_url: https://www.dataminr.com/press/announcement/dataminr-launches-first-alert-advanced-awarded-dow-contract/
+    notes: 'Company announcement only. Dataminr said it was awarded a $318 million contract for First Alert Advanced. The name "Department of War" is the name used in that announcement. Closing or the award identifier was not confirmed on a procurement portal in this recheck.'
+  research_notes: '2026-12-01 recheck added the Department of War contract as a company announcement. The 21 Oct 2025 ThreatConnect acquisition announcement is under notable status, financial health, and press. It is not a customer, and closing was not confirmed.'
+  last_checked: '2026-12-01'

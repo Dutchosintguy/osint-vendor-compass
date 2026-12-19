@@ -41,7 +41,8 @@ overview_360:
     source: https://www.penlink.com/press-release/cobwebs-technologies-joins-penlink-to-expand-its-digital-investigative-platform/
     confidence: High
   notable_status: Israeli WEBINT co acquired into US PenLink; Meta blocked related accounts alleging abusive customer
-    use (2022 reporting)
+    use (2022 reporting). Bloomberg (5 Nov 2026) and Citizen Lab (Apr and 12 Nov 2026) reported on the Webloc
+    ad-based geolocation product; customers and the lawfulness questions Citizen Lab raised are recorded below.
   score:
     value: 4
     confidence: High
@@ -160,14 +161,36 @@ press_sentiment:
   - text: Meta enforcement / activist-targeting allegations against customers (2022)
     source: https://en.globes.co.il/en/article-spire-capital-buys-israeli-web-intelligence-co-cobwebs-1001452029
     confidence: High
-  social_themes: Controversial in civil-society coverage; strong LE brand via PenLink
+  - text: 'Bloomberg published an investigation on 5 Nov 2026 (Ryan Gallagher) of Penlink''s ad-based geolocation product
+      Webloc, based on training materials, presentations, and interviews with current and former Penlink and Cobwebs
+      staff. Citizen Lab''s 12 Nov 2026 update says that investigation identified Webloc customers in the United Kingdom,
+      the Netherlands, Germany, Mexico, Singapore, Saudi Arabia, the United Arab Emirates, and Israel.'
+    source: https://www.bloomberg.com/features/2026-police-phone-tracking-advertising-tech/
+    confidence: High
+  - text: 'Citizen Lab''s 12 Nov 2026 update also says Austria''s Ministry of the Interior was confirmed as a Webloc
+      customer after Citizen Lab''s April 2026 report, and it raises questions about whether ad-based location surveillance
+      of this kind is lawful for buyers in the EU and the UK. Those are Citizen Lab''s questions, not a court finding
+      recorded in this profile.'
+    source: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    confidence: High
+  - text: 'Citizen Lab report "Uncovering Webloc" (9 Apr 2026) names US Immigration and Customs Enforcement, the US
+      military, the Texas Department of Public Safety, Hungarian domestic intelligence, El Salvador''s national police,
+      and several US police departments as users of the ad-based geolocation tool.'
+    source: https://citizenlab.ca/research/analysis-of-penlinks-ad-based-geolocation-surveillance-tech/
+    confidence: High
+  - text: 'A secondary summary of the Bloomberg investigation names London''s Metropolitan Police among UK Webloc buyers
+      and reports that the Met declined to comment. The Met is not named in the Citizen Lab country list itself.'
+    source: https://anoni.net/news/en/2026/11/penlink-webloc-ad-location-tracking/
+    confidence: Medium
+  social_themes: Controversial in civil-society coverage; strong LE brand via PenLink. 2026 Webloc coverage is recorded in the negative items.
   score:
     value: 3
     confidence: Medium
-    rationale: Based on evidence cited in profile.
+    rationale: Score unchanged on 2026-12-01. Negative Webloc reporting was added; the numeric score was not re-derived.
     sources:
-    - https://www.cobwebs.com/
-    last_verified: '2026-10-06'
+    - https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    - https://www.bloomberg.com/features/2026-police-phone-tracking-advertising-tech/
+    last_verified: '2026-12-01'
 opsec_risks:
   query_logging:
     text: unknown
@@ -178,29 +201,35 @@ opsec_risks:
     source: https://en.globes.co.il/en/article-spire-capital-buys-israeli-web-intelligence-co-cobwebs-1001452029
     confidence: High
   jurisdiction:
-    text: USA parent; historical Israel R&D
-    source: https://www.penlink.com/press-release/cobwebs-technologies-joins-penlink-to-expand-its-digital-investigative-platform/
+    text: 'USA parent; historical Israel R&D. Citizen Lab (9 Apr 2026 report and 12 Nov 2026 update) describes Webloc
+      as ad-based location surveillance and raises lawfulness questions for EU and UK buyers. That is Citizen Lab''s
+      analysis, not a judgment entered in this profile. Reported buyer countries are listed under known customers.'
+    source: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
     confidence: High
   incident_history: unknown
   recommended_controls:
   - AUP enforcing no-activist abuse
   - Audit collection methods
   - Request OPSEC whitepaper
+  - For EU/UK buyers, review the lawful basis for Webloc ad-based location data before use
   score:
     value: 3
     confidence: Medium
-    rationale: Based on evidence cited in profile.
+    rationale: Score unchanged on 2026-12-01. Jurisdiction text now includes Citizen Lab's EU/UK lawfulness questions about Webloc.
     sources:
-    - https://www.cobwebs.com/
-    last_verified: '2026-10-06'
+    - https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    last_verified: '2026-12-01'
   jurisdiction_sanctions_exposure:
     note: Full section at extras.jurisdiction_sanctions_exposure (company-level only).
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
 extras:
   data_ethics_legality:
-    text: High ethics diligence required given Meta allegations
-    source: https://en.globes.co.il/en/article-spire-capital-buys-israeli-web-intelligence-co-cobwebs-1001452029
+    text: 'High ethics diligence required given the 2022 Meta allegations and the 2026 Webloc reporting. Citizen Lab
+      and Bloomberg describe Webloc as advertising-technology geolocation sold to government customers, and Citizen
+      Lab questions lawfulness in the EU and UK. Attribute those points to those sources; this profile does not
+      make an independent legal conclusion.'
+    source: https://citizenlab.ca/research/analysis-of-penlinks-ad-based-geolocation-surveillance-tech/
     confidence: High
   gdpr_residency:
     text: unknown
@@ -265,31 +294,41 @@ extras:
       source: https://en.globes.co.il/en/article-spire-capital-buys-israeli-web-intelligence-co-cobwebs-1001452029
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Cobwebs Technologies
       - PenLink
       - PenLink Ltd
+      - Pen-Link
+      - PEN-LINK, LTD
       - Spire Capital
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of legal, trade, and owner names: normalised exact-name match, with whole-word
+        partial matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01), EU
+        FSF consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026; legacy OFSI
+        ConList download not available), UN consolidated XML (generated 1 Dec 2026). No exact match for Cobwebs,
+        PenLink, Pen-Link, or Spire Capital. List-based screening, not a counsel opinion. The 2026-10-06 pass had
+        not loaded the UN list.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-      notes: ''
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+      notes: 'No list hit for Cobwebs, PenLink, Pen-Link, or Spire Capital on the 2026-12-01 screen.'
       raw_hits: {}
 red_flags:
 - Meta 2022 abuse allegations re customers/platform use
 - Israeli dual-use WEBINT scrutiny in some EU procurements
+- Webloc ad-based geolocation — Citizen Lab (Apr and Nov 2026) and Bloomberg (5 Nov 2026) report government customers and Citizen Lab raises EU/UK lawfulness questions
 gaps:
 - Current Israel legal entities
 - Certifications
@@ -297,8 +336,9 @@ gaps:
 meta:
   schema_version: '1.2'
   slug: cobwebs-technologies-penlink
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
+  recheck_note: Monthly recheck 2026-12-01 — Webloc customers and sanctions re-screen
 known_customers:
   status: documented
   customers:
@@ -308,6 +348,118 @@ known_customers:
     evidence_type: procurement_record
     date: unknown
     source_url: https://www.federalcompass.com/fed-contract-award/70CMSD25P00000138
-    notes: Award 70CMSD25P00000138 for PenLink Cobwebs/Tangles licenses—confirm on USAspending.
-  research_notes: Compiled from vendor case studies, press, and/or procurement notices.
-  last_checked: '2026-10-06'
+    notes: Award 70CMSD25P00000138 for PenLink Cobwebs/Tangles licenses. Separate from the September 2026 ICE IDIQ below. Confirm on USAspending.
+  - customer_name: US Immigration and Customs Enforcement (ICE) — Tangles and Webloc IDIQ
+    sector: law_enforcement
+    country: USA
+    evidence_type: procurement_record
+    date: '2026-09-23'
+    source_url: https://sam.gov/workspace/contract/opp/0193d486044a4e5b980cae25ed7e0048/view
+    notes: 'Award 70CMSD26D00000002 to PEN-LINK, LTD, awarded 23 Sep 2026, total value up to $50 million, described as Penlink Tangles and Webloc licenses. Citizen Lab''s 9 Apr 2026 "Uncovering Webloc" report also names ICE as a Webloc user. That report predates this award.'
+  - customer_name: US military (branch not named)
+    sector: defense
+    country: USA
+    evidence_type: credible_press
+    date: '2026-04-09'
+    source_url: https://citizenlab.ca/research/analysis-of-penlinks-ad-based-geolocation-surveillance-tech/
+    notes: Named in Citizen Lab's 9 Apr 2026 "Uncovering Webloc" report. Branch not specified in the research note used here.
+  - customer_name: Texas Department of Public Safety
+    sector: law_enforcement
+    country: USA
+    evidence_type: credible_press
+    date: '2026-04-09'
+    source_url: https://citizenlab.ca/research/analysis-of-penlinks-ad-based-geolocation-surveillance-tech/
+    notes: Named as Texas DPS in Citizen Lab's 9 Apr 2026 report.
+  - customer_name: Hungarian domestic intelligence
+    sector: government
+    country: Hungary
+    evidence_type: credible_press
+    date: '2026-04-09'
+    source_url: https://citizenlab.ca/research/analysis-of-penlinks-ad-based-geolocation-surveillance-tech/
+    notes: Named in Citizen Lab's 9 Apr 2026 report. The agency's formal name was not further specified in the note used here.
+  - customer_name: El Salvador national police
+    sector: law_enforcement
+    country: El Salvador
+    evidence_type: credible_press
+    date: '2026-04-09'
+    source_url: https://citizenlab.ca/research/analysis-of-penlinks-ad-based-geolocation-surveillance-tech/
+    notes: Named in Citizen Lab's 9 Apr 2026 report.
+  - customer_name: US police departments (several, unnamed)
+    sector: law_enforcement
+    country: USA
+    evidence_type: credible_press
+    date: '2026-04-09'
+    source_url: https://citizenlab.ca/research/analysis-of-penlinks-ad-based-geolocation-surveillance-tech/
+    notes: Citizen Lab's 9 Apr 2026 report refers to several US police departments without naming each one in the summary used here. Aggregate entry, not a single agency.
+  - customer_name: Reported Webloc buyer (United Kingdom) — agencies not all named
+    sector: government
+    country: United Kingdom
+    evidence_type: credible_press
+    date: '2026-11-05'
+    source_url: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    notes: 'Citizen Lab''s 12 Nov 2026 update says a 5 Nov 2026 Bloomberg investigation identified Webloc customers in the UK. Agencies were not all named. London''s Metropolitan Police is listed separately from a secondary summary.'
+  - customer_name: Metropolitan Police Service (London)
+    sector: law_enforcement
+    country: United Kingdom
+    evidence_type: credible_press
+    date: '2026-11-05'
+    source_url: https://anoni.net/news/en/2026/11/penlink-webloc-ad-location-tracking/
+    notes: Secondary summary of the Bloomberg investigation names the Met among UK buyers and reports that the Met declined to comment. Not a procurement record, and not independently confirmed in the Citizen Lab country list.
+  - customer_name: Reported Webloc buyer (Netherlands) — agency not named
+    sector: government
+    country: Netherlands
+    evidence_type: credible_press
+    date: '2026-11-05'
+    source_url: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    notes: Country-level finding. Citizen Lab's 12 Nov 2026 update says Bloomberg identified a Webloc customer in the Netherlands. The agency was not named in that summary.
+  - customer_name: Reported Webloc buyer (Germany) — agency not named
+    sector: government
+    country: Germany
+    evidence_type: credible_press
+    date: '2026-11-05'
+    source_url: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    notes: Country-level finding. Citizen Lab's 12 Nov 2026 update says Bloomberg identified a Webloc customer in Germany. The agency was not named in that summary.
+  - customer_name: Reported Webloc buyer (Mexico) — agency not named
+    sector: government
+    country: Mexico
+    evidence_type: credible_press
+    date: '2026-11-05'
+    source_url: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    notes: Country-level finding. Citizen Lab's 12 Nov 2026 update says Bloomberg identified a Webloc customer in Mexico. The agency was not named in that summary.
+  - customer_name: Reported Webloc buyer (Singapore) — agency not named
+    sector: government
+    country: Singapore
+    evidence_type: credible_press
+    date: '2026-11-05'
+    source_url: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    notes: Country-level finding. Citizen Lab's 12 Nov 2026 update says Bloomberg identified a Webloc customer in Singapore. The agency was not named in that summary.
+  - customer_name: Reported Webloc buyer (Saudi Arabia) — agency not named
+    sector: government
+    country: Saudi Arabia
+    evidence_type: credible_press
+    date: '2026-11-05'
+    source_url: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    notes: Country-level finding. Citizen Lab's 12 Nov 2026 update says Bloomberg identified a Webloc customer in Saudi Arabia. The agency was not named in that summary.
+  - customer_name: Reported Webloc buyer (United Arab Emirates) — agency not named
+    sector: government
+    country: United Arab Emirates
+    evidence_type: credible_press
+    date: '2026-11-05'
+    source_url: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    notes: Country-level finding. Citizen Lab's 12 Nov 2026 update says Bloomberg identified a Webloc customer in the UAE. The agency was not named in that summary.
+  - customer_name: Reported Webloc buyer (Israel) — agency not named
+    sector: government
+    country: Israel
+    evidence_type: credible_press
+    date: '2026-11-05'
+    source_url: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    notes: Country-level finding. Citizen Lab's 12 Nov 2026 update says Bloomberg identified a Webloc customer in Israel. The agency was not named in that summary.
+  - customer_name: Austrian Ministry of the Interior
+    sector: government
+    country: Austria
+    evidence_type: credible_press
+    date: '2026-11-12'
+    source_url: https://citizenlab.ca/security-agencies-worldwide-found-to-use-ad-based-surveillance-system/
+    notes: Citizen Lab's 12 Nov 2026 update says Austria's interior ministry was confirmed as a customer since the April 2026 report.
+  research_notes: '2026-12-01 recheck. Country-level Bloomberg buyers are recorded as reported, because Citizen Lab''s summary of the 5 Nov 2026 Bloomberg investigation does not name every agency. The Metropolitan Police entry relies on a secondary summary. The September 2026 ICE figure is a contract ceiling (up to $50 million), not reported spend.'
+  last_checked: '2026-12-01'

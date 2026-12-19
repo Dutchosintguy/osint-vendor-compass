@@ -186,8 +186,8 @@ opsec_risks:
   - Contract OPSEC
   jurisdiction_sanctions_exposure:
     note: See extras
-    result_summary: clear — prior 'REVIEW REQUIRED' was a false positive (unrelated list entries)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; prior REVIEW REQUIRED was a false positive; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -268,26 +268,32 @@ extras:
       source: https://en.wikipedia.org/wiki/Planet_Labs
       confidence: Medium
     sanctions_screening:
-      eu: no whole-word match for screened vendor/parent legal names in EU FSF XML (2026-10-06 dump)
-      un: no whole-word match in UN consolidated XML (downloaded 2026-10-06)
-      ofac_sdn: no whole-word match for screened vendor/parent legal names on OFAC SDN / consolidated non-SDN (2026-10-06
-        dump)
-      uk: no whole-word match for screened vendor/parent legal names on UK OFSI list (2026-10-06 dump)
+      eu: no exact-name match for Planet Labs / Planet Labs PBC in the EU consolidated XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match for Planet Labs. Partial match PLANET 2 REACHING, INC. is unrelated.
+      uk: no exact-name match for Planet Labs on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). Partial
+        match CLEAN PLANET is unrelated. The legacy OFSI ConList download was not used; public access to that file
+        was reported as not permitted.
       screened_entities:
       - Planet Labs
       - Planet Labs PBC
       - Planet Labs Inc
-      screening_date: '2026-10-06'
-      method: 'Re-screen after false-positive review: whole-word / token boundary matching against local OFAC SDN
-        + cons, UK OFSI ConList, EU FSF XML, and UN consolidated XML. Not legal advice.'
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen: normalised exact-name match, with whole-word partial matches reviewed by hand,
+        against OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01), EU FSF XML (generated 27 Nov 2026),
+        the UK Sanctions List (FCDO, report date 26 Nov 2026), and the UN consolidated XML (generated 1 Dec 2026).
+        Exact-name result for Planet Labs PBC is clear. Bare word Planet still false-positives. Not legal advice.
+        The 2026-10-06 false-positive review is kept below.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
       - https://scsanctions.un.org/resources/xml/en/consolidated.xml
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       confidence: High
-      result: clear — prior 'REVIEW REQUIRED' was a false positive (unrelated list entries)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; prior REVIEW REQUIRED was a false positive; re-screen before procurement)
       false_positive_analysis:
         prior_flag_reason: 'Bare token ''Planet'' matched unrelated entries: OFAC ''PLANET 2 REACHING, INC.'' (Venezuela-related);
           OFAC ''COMERCIAL PLANETA'' (Colombia SDNTK, substring Planeta); EU ''HOTEL PLANETA''; UK OFSI contact
@@ -305,17 +311,20 @@ extras:
         - list: UK OFSI
           entry: NIOC Nederland contact email niocr@planet.nl
           related_to_vendor: false
+        - list: OFAC SDN (2026-12-01 partial)
+          entry: PLANET 2 REACHING, INC.
+          related_to_vendor: false
+        - list: UK Sanctions List (2026-12-01 partial)
+          entry: CLEAN PLANET
+          related_to_vendor: false
         verdict: false_positive
-        reasoning: 'Planet Labs PBC (NYSE: PL), the San Francisco Earth-imaging company, has zero whole-word hits
-          for ''Planet Labs'' / ''Planet Labs PBC'' on OFAC/EU/UK/UN dumps. Matches were only for bare ''Planet''
-          against unrelated companies or an email domain.'
+        reasoning: 'Planet Labs PBC (NYSE: PL), the San Francisco Earth-imaging company, had no exact-name hit on the 2026-12-01 OFAC, EU, UK, or UN screen. Partial matches remain unrelated: PLANET 2 REACHING, INC. and CLEAN PLANET, plus the earlier Planeta and planet.nl email hits. Do not screen the bare word Planet alone.'
       owners_parents_screened:
       - name: Planet Labs PBC public shareholders
         result: Public company; no controlling sanctioned-state owner identified. Bare 'Planet' false positives
           do not apply to Planet Labs PBC.
         source: https://en.wikipedia.org/wiki/Planet_Labs
       raw_hits: {}
-      recheck_date: '2026-10-06'
 red_flags: []
 gaps:
 - DPA
@@ -324,9 +333,9 @@ gaps:
 meta:
   schema_version: '1.2'
   slug: planet
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
-  recheck_note: Sanctions false-positive cleared 2026-10-06
+  recheck_note: Sanctions false-positive cleared 2026-10-06; reconfirmed 2026-12-01. NASA CSDA order added.
 known_customers:
   status: documented
   customers:
@@ -349,5 +358,12 @@ known_customers:
     evidence_type: press_release
     date: '2020-06-25'
     source_url: https://www.nmstatelands.org/2020/06/25/state-land-office-partners-with-planet-utilizing-high-resolution-satellite-imagery-to-identify-trespass-and-protect-public-lands/
-  research_notes: Compiled from vendor case studies, press, and/or procurement notices.
-  last_checked: '2026-10-06'
+  - customer_name: NASA (CSDA PlanetScope / RapidEye order)
+    sector: government
+    country: USA
+    evidence_type: procurement_record
+    date: '2026-11-24'
+    source_url: https://www.usaspending.gov/award/CONT_AWD_80HQTR27FA013_8000_80HQTR24DA015_8000
+    notes: 'NASA HQ signed a $14.5 million one-year PlanetScope/RapidEye order with Planet Labs Federal under the CSDA IDIQ, covering 25 Nov 2026–24 Nov 2027. Distinct from the NASA Harvest case study already listed. Secondary write-up: https://mlq.ai/news/nasa-renews-planets-planetscope-data-order-at-145m-for-another-year/'
+  research_notes: '2026-12-01 recheck. On 24 Nov 2026 Planet also announced an expansion of a contract with an unnamed European defence and intelligence customer, building on a seven-figure one-year deal signed in June 2026 (https://www.businesswire.com/news/home/20261123683584/en/Planet-Awarded-Contract-Expansion-with-European-Defense-and-Intelligence-Customer). The customer is not named, so it is not a row in this list. A 9 Nov 2026 multi-launch agreement with Stoke Space (https://www.stokespace.com/news/stoke-and-planet-announce-multi-launch-agreement) is operational and was not added as a customer or an ownership change.'
+  last_checked: '2026-12-01'

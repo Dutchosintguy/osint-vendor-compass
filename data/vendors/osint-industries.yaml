@@ -40,7 +40,7 @@ overview_360:
     value: SaaS web + API
     source: https://www.osint.industries/
     confidence: Medium
-  notable_status: Credit pricing; claims 5000+ LE departments; London Cornhill address
+  notable_status: 'Credit pricing; London Cornhill address. Company claims, not independently verified: 5000+ law-enforcement departments (earlier profile) and, in a 26 Nov 2026 press release, 130,000+ law-enforcement users. The same release says the company trained NSW Police Force and Tasmania Police. An INTERPOL General Assembly invitation in that release is not treated as a customer.'
   score:
     value: 3
     confidence: Medium
@@ -155,6 +155,9 @@ press_sentiment:
   - text: Practitioner comparison coverage
     source: https://www.osint.industries/
     confidence: Medium
+  - text: 'Company press release, 26 Nov 2026, distributed via EIN Presswire. OSINT Industries states that its technology supports 130,000+ law-enforcement users and that it provided OSINT training to the NSW Police Force Sex Crimes Squad (Strike Force Constantine) and to Tasmania Police. It also says leadership was invited to the 94th INTERPOL General Assembly in Hong Kong (30 Nov–3 Dec 2026). These are company claims. This profile does not treat the invitation as a customer relationship, and it does not name any individual.'
+    source: https://www.einpresswire.com/article/959161394/helping-police-protect-children-online-osint-industries-joins-interpol-s-94th-general-assembly
+    confidence: Medium
   negative:
   - text: None material identified
     source: https://www.osint.industries/
@@ -163,10 +166,10 @@ press_sentiment:
   score:
     value: 3
     confidence: Low
-    rationale: Not a systematic sentiment study.
+    rationale: Score unchanged on 2026-12-01. The 26 Nov 2026 press release was added and labeled as a company claim.
     sources:
-    - https://www.osint.industries/
-    last_verified: '2026-10-06'
+    - https://www.einpresswire.com/article/959161394/helping-police-protect-children-online-osint-industries-joins-interpol-s-94th-general-assembly
+    last_verified: '2026-12-01'
 opsec_risks:
   query_logging:
     text: Marketing emphasizes privacy; validate no-log claims in DPA
@@ -188,8 +191,8 @@ opsec_risks:
   - Review subprocessors
   jurisdiction_sanctions_exposure:
     note: Full section at extras.jurisdiction_sanctions_exposure (company-level only).
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -269,24 +272,30 @@ extras:
       source: https://find-and-update.company-information.service.gov.uk/company/14974274
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - OSINT Industries Ltd
       - OSINT Industries
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of legal and trade names: normalised exact-name match, with whole-word partial
+        matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01), EU FSF
+        consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026; legacy OFSI
+        ConList download not available), UN consolidated XML (generated 1 Dec 2026). No exact match. List-based
+        screening, not a counsel opinion.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
       notes: ''
       raw_hits: {}
 red_flags: []
@@ -297,11 +306,25 @@ gaps:
 meta:
   schema_version: '1.2'
   slug: osint-industries
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
+  recheck_note: Monthly recheck 2026-12-01 — company-claimed training customers
 known_customers:
-  status: none_publicly_documented
-  customers: []
-  research_notes: Checked osint.industries; claims 5000+ LE departments without naming; no case studies/procurement
-    found this pass.
-  last_checked: '2026-10-06'
+  status: documented
+  customers:
+  - customer_name: NSW Police Force (training — company claim)
+    sector: law_enforcement
+    country: Australia
+    evidence_type: press_release
+    date: '2026-11-26'
+    source_url: https://www.einpresswire.com/article/959161394/helping-police-protect-children-online-osint-industries-joins-interpol-s-94th-general-assembly
+    notes: 'Company claim, not independently verified. The 26 Nov 2026 press release says OSINT Industries provided OSINT training to the NSW Police Force Sex Crimes Squad (Strike Force Constantine). It does not state a software procurement. The same release claims 130,000+ law-enforcement users; that figure is not a named customer.'
+  - customer_name: Tasmania Police (training — company claim)
+    sector: law_enforcement
+    country: Australia
+    evidence_type: press_release
+    date: '2026-11-26'
+    source_url: https://www.einpresswire.com/article/959161394/helping-police-protect-children-online-osint-industries-joins-interpol-s-94th-general-assembly
+    notes: 'Company claim, not independently verified. The 26 Nov 2026 press release says OSINT Industries provided OSINT training to Tasmania Police. It does not state a software procurement.'
+  research_notes: '2026-12-01 recheck. Both rows are company claims from one press release. An invitation to the 94th INTERPOL General Assembly is not listed as a customer. A separate unverified headline was left out of this profile; see the recheck log.'
+  last_checked: '2026-12-01'

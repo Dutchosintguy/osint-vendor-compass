@@ -17,13 +17,13 @@ overview_360:
     source: https://www.pulsarplatform.com/
     confidence: Medium
   ownership_type:
-    value: Private
-    source: https://www.pulsarplatform.com/
-    confidence: Medium
+    value: Subsidiary of a listed UK group (AIM:PULS)
+    source: https://www.londonstockexchange.com/en/news/article/PULS/update-on-proposed-fundraising/767e-e0-60-fe-2d-4cdcb7
+    confidence: High
   parent:
-    value: unknown
-    source: https://www.pulsarplatform.com/
-    confidence: Medium
+    value: 'Pulsar Group plc (AIM: PULS), formerly Access Intelligence plc. Coverage also names Vuelio, Isentia, and ResponseSource in the group. Pulsar joined Access Intelligence in 2019.'
+    source: https://www.pulsarplatform.com/blog/2019/pulsar-joins-access-intelligence-to-create-end-to-end-marketing-intelligence-solution
+    confidence: High
   headcount_band:
     value: unknown
     source: https://www.pulsarplatform.com/
@@ -38,8 +38,7 @@ overview_360:
     value: SaaS
     source: https://www.pulsarplatform.com/
     confidence: Medium
-  notable_status: Audience/narrative-led vs volume/risk-led peers; OFAC SDN has unrelated Russian OJSC Pulsar—not
-    this vendor
+  notable_status: 'Audience/narrative-led vs volume/risk-led peers. Parent is Pulsar Group plc (AIM: PULS), formerly Access Intelligence plc. OFAC SDN lists JSC NPP Pulsar (also SPE Pulsar), a Russian defence electronics enterprise — a name-only false positive, not this vendor. See financial health for the Nov 2026 funding strain at the parent.'
   score:
     value: 3
     confidence: Medium
@@ -50,9 +49,9 @@ overview_360:
     last_verified: '2026-10-06'
 five_w1h:
   who:
-    text: UK social intelligence vendor.
-    source: https://www.pulsarplatform.com/
-    confidence: Medium
+    text: 'UK social intelligence product owned by Pulsar Group plc (AIM: PULS), formerly Access Intelligence plc.'
+    source: https://www.mrweb.com/drno/news40671.htm
+    confidence: High
   what:
     text: Audience community and narrative analysis.
     source: https://www.pulsarplatform.com/
@@ -62,9 +61,9 @@ five_w1h:
     source: https://www.pulsarplatform.com/
     confidence: Medium
   when:
-    text: unknown
-    source: https://www.pulsarplatform.com/
-    confidence: Medium
+    text: 'Pulsar joined Access Intelligence in 2019. The listed parent is now Pulsar Group plc (AIM: PULS). The product company''s founding year was not re-established in the 2026-12-01 recheck.'
+    source: https://www.pulsarplatform.com/blog/2019/pulsar-joins-access-intelligence-to-create-end-to-end-marketing-intelligence-solution
+    confidence: High
   why:
     text: Narrative attribution and audience intelligence.
     source: https://www.pulsarplatform.com/
@@ -129,39 +128,45 @@ transparency:
     last_verified: '2026-10-06'
 financial_health:
   funding_ownership:
-    text: Private unknown
-    source: https://www.pulsarplatform.com/
-    confidence: Medium
-  public_financials: unknown
+    text: 'Owned by Pulsar Group plc (AIM: PULS), formerly Access Intelligence plc, which acquired Pulsar in 2019. Coverage names Vuelio, Isentia, and ResponseSource in the same group. Largest shareholder named in the Nov 2026 loan coverage is Kestrel Partners.'
+    source: https://www.pulsarplatform.com/blog/2019/pulsar-joins-access-intelligence-to-create-end-to-end-marketing-intelligence-solution
+    confidence: High
+  public_financials: 'Parent is listed on AIM. This recheck did not copy a full annual report. Figures below are from the Nov 2026 trading and fundraising coverage.'
   revenue_band: unknown
   risk_notes:
-    text: unknown
-    source: https://www.pulsarplatform.com/
-    confidence: Low
+    text: 'Financial-strain flag, 2026-12-01. Late September 2026 reporting said HMRC had filed winding-up petitions against the parent and against ResponseSource. The group said the arrears were repaid from cash collections. On 28 Oct 2026 the group issued a trading update and opened a Capital Access Window, with shares suspended for an equity raise. On 17 Nov 2026 coverage said that equity raise was not completed. A conditional £5.5 million three-year loan at 12.5%, led by Kestrel Partners, with warrants over 33 million shares at 20p, was agreed subject to shareholder approval and HSBC consent. Net debt was reported at £6.4 million at 30 Sep 2026. Further cost cuts were described as about £5.8 million annualised by September 2027. Shares fell 21% to 11.50p. The loan is conditional. This profile does not record it as drawn. The shareholder vote and HSBC consent were still open items in the sources used.'
+    source: https://www.proactiveinvestors.com/companies/news/1101916/pulsar-shares-fall-21-after-conditional-5-5-million-loan-deal-1101916.html
+    confidence: High
   score:
-    value: 2
-    confidence: Low
-    rationale: Limited financials.
+    value: 1
+    confidence: Medium
+    rationale: 'Downgraded from 2 on 2026-12-01. The flag is the failed equity raise, the conditional 12.5% loan, and HMRC winding-up petitions the group says were settled. It is not a finding that the company is insolvent.'
     sources:
-    - https://www.pulsarplatform.com/
-    last_verified: '2026-10-06'
+    - https://www.proactiveinvestors.com/companies/news/1101916/pulsar-shares-fall-21-after-conditional-5-5-million-loan-deal-1101916.html
+    - https://www.financial-news.co.uk/hmrc-winding-up-petition-against-pulsar-group-settled-from-cash-reserves/
+    - https://www.londonstockexchange.com/en/news/article/PULS/update-on-proposed-fundraising/767e-e0-60-fe-2d-4cdcb7
+    - https://www.pulsargroup.com/wp-content/uploads/2026/11/Pulsar-Group-General-Meeting-Notice-2026.pdf
+    last_verified: '2026-12-01'
 press_sentiment:
   positive:
   - text: Category comparison mentions
     source: https://www.pulsarplatform.com/
     confidence: Medium
   negative:
-  - text: None
-    source: https://www.pulsarplatform.com/
-    confidence: Medium
+  - text: 'Proactive Investors reported on 17 Nov 2026 that Pulsar Group shares fell 21% to 11.50p after a conditional £5.5 million loan at 12.5% led by largest shareholder Kestrel Partners. The equity raise had not been completed. The loan still required shareholder approval and HSBC consent.'
+    source: https://www.proactiveinvestors.com/companies/news/1101916/pulsar-shares-fall-21-after-conditional-5-5-million-loan-deal-1101916.html
+    confidence: High
+  - text: 'Financial News reported HMRC winding-up petitions against Pulsar Group and ResponseSource in late September 2026. The group said the arrears were repaid from cash collections. This profile records both the petitions and the group''s statement that they were settled.'
+    source: https://www.financial-news.co.uk/hmrc-winding-up-petition-against-pulsar-group-settled-from-cash-reserves/
+    confidence: High
   social_themes: Insights buyers
   score:
     value: 3
     confidence: Low
-    rationale: Anecdotal.
+    rationale: Score unchanged on 2026-12-01. Financial-distress coverage was added; the numeric press score was not re-derived.
     sources:
-    - https://www.pulsarplatform.com/
-    last_verified: '2026-10-06'
+    - https://www.proactiveinvestors.com/companies/news/1101916/pulsar-shares-fall-21-after-conditional-5-5-million-loan-deal-1101916.html
+    last_verified: '2026-12-01'
 opsec_risks:
   query_logging:
     text: Marketing analytics OPSEC generally low sensitivity
@@ -182,8 +187,8 @@ opsec_risks:
   - Contractual OPSEC clauses
   jurisdiction_sanctions_exposure:
     note: See extras.jurisdiction_sanctions_exposure
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -251,51 +256,74 @@ extras:
       last_verified: '2026-10-06'
   jurisdiction_sanctions_exposure:
     offices_rd_subsidiaries_in_sanctioned_countries:
-      text: 'UK. No RU/BY/CN/IR/DPRK/SY/CU offices identified. Note: OFAC SDN lists unrelated Russian ''Scientific
-        and Production Enterprise Pulsar''.'
+      text: 'UK. No RU/BY/CN/IR/DPRK/SY/CU offices identified. OFAC SDN lists JSC NPP Pulsar (also referred to as SPE Pulsar), a Russian defence electronics enterprise. That is a different entity, country, and sector from Pulsar Group plc / Pulsar Platform.'
       source: https://www.pulsarplatform.com/
       confidence: Medium
     ownership_investor_leadership_ties:
-      text: Private. No sanctioned owners identified.
-      source: https://www.pulsarplatform.com/
-      confidence: Medium
+      text: 'Parent Pulsar Group plc (AIM: PULS), formerly Access Intelligence plc. Largest shareholder named in the Nov 2026 loan coverage is Kestrel Partners. No exact sanctions-list match for the group, Access Intelligence, or Kestrel Partners on the 2026-12-01 screen.'
+      source: https://www.proactiveinvestors.com/companies/news/1101916/pulsar-shares-fall-21-after-conditional-5-5-million-loan-deal-1101916.html
+      confidence: High
     workforce_location_signals_aggregate:
       text: unknown
       source: https://www.pulsarplatform.com/
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match for Pulsar Group, Access Intelligence, or Pulsar Platform. Partial match only —
+        JSC NPP Pulsar / SPE Pulsar, a Russian defence electronics enterprise, is unrelated.
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Pulsar Platform
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      - Pulsar
+      - Pulsar Group plc
+      - Access Intelligence
+      - Access Intelligence plc
+      - Kestrel Partners
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of legal, trade, and owner names: normalised exact-name match, with whole-word
+        partial matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01), EU
+        FSF consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026; legacy OFSI
+        ConList download not available), UN consolidated XML (generated 1 Dec 2026). Exact-name result clear. The
+        partial match JSC NPP Pulsar / SPE Pulsar is unrelated. List-based screening, not a counsel opinion.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-      notes: Do not confuse with OFAC-listed Russian OJSC Pulsar.
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+      notes: 'OFAC partial match JSC NPP Pulsar / SPE Pulsar is an unrelated Russian defence electronics enterprise. Not Pulsar Group plc.'
+      false_positive_analysis:
+        prior_flag_reason: 'Whole-word partial match on Pulsar against OFAC SDN.'
+        actual_list_entries_examined:
+        - list: OFAC SDN
+          entry: JSC NPP Pulsar / SPE Pulsar (Russian defence electronics enterprise)
+          related_to_vendor: false
+        verdict: false_positive
+        reasoning: 'Different entity, country, and sector from Pulsar Platform and its parent Pulsar Group plc (AIM: PULS), formerly Access Intelligence plc.'
       raw_hits: {}
 red_flags:
-- Name collision with OFAC-listed Russian Pulsar OJSC — clarify legal name in contracts
+- Name collision with OFAC-listed JSC NPP Pulsar (SPE Pulsar), a Russian defence electronics enterprise — unrelated to Pulsar Group plc; keep the legal name explicit in contracts
+- Parent Pulsar Group plc financial strain reported Nov 2026 — HMRC winding-up petitions the group says were settled, equity raise not completed, conditional £5.5m loan at 12.5% not recorded here as drawn
 gaps:
 - DPA
 - Cert PDFs
 - References
+- Operating-company legal name, as distinct from Pulsar Group plc, was not confirmed in this recheck
+- Shareholder vote and HSBC consent on the conditional loan were still outstanding in the 17 Nov 2026 sources
 meta:
   schema_version: '1.2'
   slug: pulsar-platform
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
+  recheck_note: Monthly recheck 2026-12-01 — parent identified and financial-strain flag
 known_customers:
   status: none_publicly_documented
   customers: []
-  research_notes: Checked pulsarplatform.com comparisons; no named customer case studies located this pass.
-  last_checked: '2026-10-06'
+  research_notes: Checked pulsarplatform.com comparisons on the prior pass. The 2026-12-01 recheck did not add a named customer.
+  last_checked: '2026-12-01'

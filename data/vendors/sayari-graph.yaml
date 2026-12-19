@@ -38,7 +38,7 @@ overview_360:
     value: SaaS graph
     source: https://sayari.com/
     confidence: Medium
-  notable_status: DC; corporate ownership/trade network graphs
+  notable_status: 'DC; corporate ownership/trade network graphs. ICE HSI licence purchase recorded 11 Sep 2026. A USCIS purchase was still a forecast as of this recheck, not an award.'
   score:
     value: 3
     confidence: Medium
@@ -178,8 +178,8 @@ opsec_risks:
   - Contract OPSEC
   jurisdiction_sanctions_exposure:
     note: See extras
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -260,25 +260,31 @@ extras:
       source: https://sayari.com/
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Sayari
       - Sayari Labs Inc
       - Sayari Graph
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of legal and trade names: normalised exact-name match, with whole-word partial
+        matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01), EU FSF
+        consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026; legacy OFSI
+        ConList download not available), UN consolidated XML (generated 1 Dec 2026). No exact match. List-based
+        screening, not a counsel opinion.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
       notes: ''
       raw_hits: {}
 red_flags: []
@@ -289,10 +295,46 @@ gaps:
 meta:
   schema_version: '1.2'
   slug: sayari-graph
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
+  recheck_note: Monthly recheck 2026-12-01 — ICE award and unconfirmed USCIS forecast
 known_customers:
-  status: none_publicly_documented
-  customers: []
-  research_notes: Checked sayari.com; no named customer case studies captured this pass.
-  last_checked: '2026-10-06'
+  status: documented
+  customers:
+  - customer_name: US Immigration and Customs Enforcement, Homeland Security Investigations (ICE HSI)
+    sector: law_enforcement
+    country: USA
+    evidence_type: procurement_record
+    date: '2026-09-11'
+    source_url: https://www.usaspending.gov/award/CONT_AWD_70CMSD26P00000105_7012_-NONE-_-NONE-
+    notes: USAspending award for Sayari Graph Analyst licences, award date 11 Sep 2026. This is a procurement record, separate from the later USCIS forecast.
+  - customer_name: US Citizenship and Immigration Services (USCIS) — planned purchase, UNCONFIRMED
+    sector: government
+    country: USA
+    evidence_type: procurement_record
+    date: '2026-11-25'
+    source_url: https://apfs-era.dhs.gov/public-view/74201
+    notes: 'UNCONFIRMED. Not an awarded contract. Biometric Update (25 Nov 2026) reported a DHS acquisition forecast for USCIS FDNS to buy Sayari Graph Analyst access, value band $2 million to $5 million, for EB-5 investor-fraud work. The forecast anticipated an award around 4 Dec 2026. Re-check after that date. Article: https://www.biometricupdate.com/202611/uscis-turns-to-sayari-to-trace-financial-ties-in-immigration-fraud-investigations. The date on this row is the report date, not an award date.'
+  - customer_name: US Customs and Border Protection (CBP) — agency statement, unverified
+    sector: government
+    country: USA
+    evidence_type: credible_press
+    date: '2026-11-25'
+    source_url: https://www.biometricupdate.com/202611/uscis-turns-to-sayari-to-trace-financial-ties-in-immigration-fraud-investigations
+    notes: 'Unverified beyond the article. Biometric Update says USCIS states that CBP already uses the capability. No procurement record was checked for CBP in this recheck.'
+  - customer_name: US Coast Guard — agency statement, unverified
+    sector: government
+    country: USA
+    evidence_type: credible_press
+    date: '2026-11-25'
+    source_url: https://www.biometricupdate.com/202611/uscis-turns-to-sayari-to-trace-financial-ties-in-immigration-fraud-investigations
+    notes: 'Unverified beyond the article. Biometric Update says USCIS states that the Coast Guard already uses the capability. No procurement record was checked in this recheck.'
+  - customer_name: US Secret Service — agency statement, unverified
+    sector: law_enforcement
+    country: USA
+    evidence_type: credible_press
+    date: '2026-11-25'
+    source_url: https://www.biometricupdate.com/202611/uscis-turns-to-sayari-to-trace-financial-ties-in-immigration-fraud-investigations
+    notes: 'Unverified beyond the article. Biometric Update says USCIS states that the Secret Service already uses the capability. No procurement record was checked in this recheck.'
+  research_notes: '2026-12-01 recheck. Only the ICE HSI row is a procurement record. The USCIS row is a forecast and is labeled UNCONFIRMED. CBP, Coast Guard, and Secret Service are included only as an agency statement reported by Biometric Update, not as independently verified contracts. A company ranking on the Washington Technology 2026 Fast 50 (20 Nov 2026) was not added as a customer or a financial figure.'
+  last_checked: '2026-12-01'

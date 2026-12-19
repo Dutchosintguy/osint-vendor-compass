@@ -4,6 +4,7 @@ identity:
   trade_names:
   - Social Links
   - SL Crimewall
+  - Trusterity
   official_website: https://sociallinks.io/
   hq_country: USA
   category: Social media / web intelligence
@@ -42,8 +43,7 @@ overview_360:
     value: SaaS / API
     source: https://sociallinks.io/
     confidence: High
-  notable_status: Entities in US, NL, LV; company statement condemns Russian aggression in Ukraine; lists staff
-    countries including Kyrgyzstan/Turkey/Israel/Ukraine
+  notable_status: 'Entities in US, NL, LV; company statement condemns Russian aggression in Ukraine; lists staff countries including Kyrgyzstan/Turkey/Israel/Ukraine. A new corporate brand, Trusterity, was announced around May 2026 (Trust Defender product; T-Frame said to have launched 20 Nov 2026). Whether the legal entities changed was not confirmed. Source is a LinkedIn post, not a registry filing.'
   score:
     value: 4
     confidence: High
@@ -65,7 +65,7 @@ five_w1h:
     source: https://sociallinks.io/company-statement
     confidence: High
   when:
-    text: Latvia SIA founded 2022-04-20 per registry; broader founding year unknown.
+    text: Latvia SIA founded 2022-04-20 per registry; broader founding year unknown. The Trusterity brand announcement is recorded under press, not here.
     source: https://datreal.com/lv/lv/company/40203394319
     confidence: Medium
   why:
@@ -158,6 +158,9 @@ press_sentiment:
   - text: Frost & Sullivan OSINT leader mentions on site
     source: https://sociallinks.io/
     confidence: Medium
+  - text: 'A LinkedIn post from Raise Summit, cited in the 2026-12-01 recheck, says Social Links was introducing the corporate brand Trusterity around May 2026, with a product called Trust Defender. The same note says T-Frame launched on 20 Nov 2026. This is an announcement, not a registry extract, and it does not show that the US, Dutch, or Latvian legal entities were renamed.'
+    source: https://www.linkedin.com/posts/raise-summit_we-are-proud-to-welcome-social-links-introducing-activity-7465802362419367936-oLCW
+    confidence: Medium
   negative:
   - text: None material specific to Social Links identified in this pass
     source: https://sociallinks.io/company-statement
@@ -166,10 +169,10 @@ press_sentiment:
   score:
     value: 3
     confidence: Medium
-    rationale: Limited sampling.
+    rationale: Score unchanged on 2026-12-01. The Trusterity announcement was added as a company-brand claim from a LinkedIn post.
     sources:
-    - https://sociallinks.io/
-    last_verified: '2026-10-06'
+    - https://www.linkedin.com/posts/raise-summit_we-are-proud-to-welcome-social-links-introducing-activity-7465802362419367936-oLCW
+    last_verified: '2026-12-01'
 opsec_risks:
   query_logging:
     text: Anonymity assurance claimed; retention details unknown—request DPA
@@ -196,8 +199,8 @@ opsec_risks:
     last_verified: '2026-10-06'
   jurisdiction_sanctions_exposure:
     note: Full section at extras.jurisdiction_sanctions_exposure (company-level only).
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
 extras:
   data_ethics_legality:
     text: Positions as OSINT for LE/enterprise; buyer must validate ToS compliance per source
@@ -272,27 +275,34 @@ extras:
       source: https://sociallinks.io/company-statement
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Social Links
       - Social Links Inc
       - Social Links LLC
       - Social Links Latvia SIA
       - Social Links NL BV
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      - Trusterity
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of Social Links entities and the Trusterity brand name: normalised exact-name
+        match, with whole-word partial matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated
+        (downloaded 2026-12-01), EU FSF consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report
+        date 26 Nov 2026; legacy OFSI ConList download not available), UN consolidated XML (generated 1 Dec 2026).
+        No exact match. List-based screening, not a counsel opinion.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
       notes: Note Kyrgyzstan workforce presence for enhanced due diligence even though not on the core sanctioned-country
         office list.
       raw_hits: {}
@@ -302,14 +312,15 @@ gaps:
 - Founded year primary source
 - Certifications
 - Pricing
+- Whether Trusterity replaced any Social Links legal entity (not confirmed; brand only)
 meta:
   schema_version: '1.2'
   slug: social-links
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
+  recheck_note: Monthly recheck 2026-12-01 — Trusterity corporate brand added; legal-entity change not confirmed
 known_customers:
   status: none_publicly_documented
   customers: []
-  research_notes: Checked sociallinks.io; claims S&P500 and LE in 80+ countries without named logos/case studies
-    located in this pass.
-  last_checked: '2026-10-06'
+  research_notes: 'Checked sociallinks.io; claims S&P500 and LE in 80+ countries without named logos/case studies located in the prior pass. The 2026-12-01 recheck did not add a named customer. Trusterity is a brand, recorded under identity and press.'
+  last_checked: '2026-12-01'

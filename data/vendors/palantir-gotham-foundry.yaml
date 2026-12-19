@@ -143,16 +143,22 @@ financial_health:
   public_financials: unknown
   revenue_band: unknown
   risk_notes:
-    text: See ownership/funding notes; private financials often opaque
-    source: https://www.palantir.com/offerings/intelligence/
-    confidence: Low
+    text: 'The UK Department of Health and Social Care will extend Palantir''s NHS England Federated Data Platform
+      contract by two years instead of using a 2027 break clause. Reporting on 16–17 Nov 2026 says the role is to
+      end in 2029, with UK suppliers invited to bid for a replacement, in the context of a sovereignty and
+      over-dependence debate. The blocked Metropolitan Police deal was not restored by the October 2026 settlement
+      with the Mayor''s Office for Policing and Crime. These are contract and policy facts, not a statement about
+      group solvency. Palantir is a public company; this profile still does not copy financial statements.'
+    source: https://www.theguardian.com/society/2026/nov/16/ministers-to-end-palantir-contract-nhs-england-2029
+    confidence: High
   score:
     value: 2
-    confidence: Low
-    rationale: Limited public financials.
+    confidence: Medium
+    rationale: Score unchanged. The 2026-12-01 note is about a UK contract end-date, not a rescoring of the public company.
     sources:
-    - https://www.palantir.com/offerings/intelligence/
-    last_verified: '2026-10-06'
+    - https://www.theguardian.com/society/2026/nov/16/ministers-to-end-palantir-contract-nhs-england-2029
+    - https://www.bbc.com/news/articles/cqvg27zpm8w8o
+    last_verified: '2026-12-01'
 press_sentiment:
   positive:
   - text: Widespread gov adoption coverage
@@ -162,14 +168,27 @@ press_sentiment:
   - text: Ongoing privacy activist criticism (general)
     source: https://www.palantir.com/offerings/intelligence/
     confidence: Medium
+  - text: 'On 14–15 Oct 2026 Palantir settled its High Court challenge against the Mayor''s Office for Policing and
+      Crime (MOPAC) over a blocked Metropolitan Police contract reported at about £50 million. The BBC and The Guardian
+      reported a joint statement that MOPAC did not reverse the block, that the decision was not based on Palantir''s
+      values or ethics, that Palantir may bid if the procurement is re-run, and that each side pays its own costs.
+      The Met is not listed as a customer.'
+    source: https://www.bbc.com/news/articles/cjr4yzlwr00qo
+    confidence: High
+  - text: 'On 16–17 Nov 2026 The Guardian and the BBC reported that ministers will extend Palantir''s NHS England
+      Federated Data Platform contract by two years and end that role in 2029, inviting UK suppliers to bid for a
+      replacement. Coverage framed the decision around over-dependence and a preference for UK suppliers.'
+    source: https://www.theguardian.com/society/2026/nov/16/ministers-to-end-palantir-contract-nhs-england-2029
+    confidence: High
   social_themes: Polarizing brand
   score:
     value: 3
     confidence: Low
-    rationale: Not a systematic sentiment study.
+    rationale: Score unchanged on 2026-12-01. NHS and Met items were added from the BBC and The Guardian.
     sources:
-    - https://www.palantir.com/offerings/intelligence/
-    last_verified: '2026-10-06'
+    - https://www.bbc.com/news/articles/cjr4yzlwr00qo
+    - https://www.theguardian.com/society/2026/nov/16/ministers-to-end-palantir-contract-nhs-england-2029
+    last_verified: '2026-12-01'
 opsec_risks:
   query_logging:
     text: Customer data governance is contractual; platform OPSEC is deployment-specific
@@ -191,8 +210,8 @@ opsec_risks:
   - Review subprocessors
   jurisdiction_sanctions_exposure:
     note: Full section at extras.jurisdiction_sanctions_exposure (company-level only).
-    result_summary: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
-    screening_date: '2026-10-06'
+    result_summary: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
+    screening_date: '2026-12-01'
   score:
     value: 3
     confidence: Low
@@ -215,9 +234,14 @@ extras:
     confidence: Medium
   certifications: unknown (likely FedRAMP etc.—verify)
   legal_regulatory_actions:
-    text: Historical litigation/press controversies—case-by-case diligence
-    source: https://www.palantir.com/offerings/intelligence/
-    confidence: Low
+    text: 'Palantir''s High Court challenge to the Mayor''s Office for Policing and Crime over the blocked Metropolitan
+      Police contract was settled on 14–15 Oct 2026. As reported by the BBC and The Guardian, MOPAC did not reverse
+      the block, the joint statement says the block was not based on Palantir''s values or ethics, Palantir may bid
+      when the procurement is re-run, and each side bears its own costs. The second Guardian report of the settlement
+      is https://www.theguardian.com/technology/2026/oct/14/palantir-and-sadiq-khan-drop-legal-battle-over-met-contract.
+      Older controversies are not re-litigated in this entry.'
+    source: https://www.bbc.com/news/articles/cjr4yzlwr00qo
+    confidence: High
   api_integrations:
     text: Extensive platform APIs
     source: https://www.palantir.com/offerings/intelligence/
@@ -273,24 +297,30 @@ extras:
       source: https://www.palantir.com/offerings/intelligence/
       confidence: Medium
     sanctions_screening:
-      eu: no match found in downloaded EU FSF XML for screened strings
-      un: unknown — dedicated UN consolidated list not loaded in this pass; no UN hit asserted
-      ofac_sdn: no match found in downloaded OFAC SDN/cons lists for screened strings
-      uk: no match found in downloaded UK consolidated list for screened strings
+      eu: no exact-name match in the EU consolidated financial sanctions XML generated 27 Nov 2026
+      un: no exact-name match in the UN Security Council consolidated XML generated 1 Dec 2026
+      ofac_sdn: no exact-name match in OFAC SDN, ALT, and non-SDN consolidated lists downloaded 2026-12-01
+      uk: no exact-name match on the UK Sanctions List (FCDO CSV, report date 26 Nov 2026). The legacy OFSI ConList
+        download was not used; public access to that file was reported as not permitted.
       screened_entities:
       - Palantir Technologies Inc
       - Palantir
-      screening_date: '2026-10-06'
-      method: Local grep of US Treasury SDN + consolidated non-SDN (downloaded 2026-10-06), UK OFSI ConList.csv,
-        and EU FSF XML. Not a substitute for counsel/compliance tooling. OpenSanctions API unauthorized in this
-        environment.
+      screening_date: '2026-12-01'
+      recheck_date: '2026-12-01'
+      method: '2026-12-01 re-screen of legal and trade names: normalised exact-name match, with whole-word partial
+        matches reviewed by hand. Lists: OFAC SDN + ALT + non-SDN consolidated (downloaded 2026-12-01), EU FSF
+        consolidated XML (generated 27 Nov 2026), UK Sanctions List (FCDO, report date 26 Nov 2026; legacy OFSI
+        ConList download not available), UN consolidated XML (generated 1 Dec 2026). No exact match. List-based
+        screening, not a counsel opinion.'
       sources:
       - https://sanctionssearch.ofac.treas.gov/
+      - https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
       - https://www.treasury.gov/ofac/downloads/sdn.csv
       - https://www.gov.uk/government/publications/the-uk-sanctions-list
       - https://www.sanctionsmap.eu/
+      - https://scsanctions.un.org/resources/xml/en/consolidated.xml
       confidence: Medium
-      result: clear (no public hit identified in local EU/UN-proxy/OFAC/UK dumps; re-screen before procurement)
+      result: clear (no exact match on OFAC, EU, UK, or UN lists screened 2026-12-01; re-screen before procurement)
       notes: ''
       raw_hits: {}
 red_flags:
@@ -301,8 +331,9 @@ gaps:
 meta:
   schema_version: '1.2'
   slug: palantir-gotham-foundry
-  last_reviewed: '2026-10-06'
+  last_reviewed: '2026-12-01'
   signoff_status: approved
+  recheck_note: Monthly recheck 2026-12-01 — NHS England contract and Met/MOPAC settlement
 known_customers:
   status: documented
   customers:
@@ -321,6 +352,12 @@ known_customers:
     date: unknown
     source_url: https://fed-spend.com/blog/palantir-government-contracts-deep-dive
     notes: Aggregate DoD obligations reported via USAspending analysis.
-  research_notes: Many Palantir customers are widely reported; listed entries are those with clear public contract
-    reporting trails. Re-verify on USAspending.gov for award IDs.
-  last_checked: '2026-10-06'
+  - customer_name: NHS England
+    sector: government
+    country: United Kingdom
+    evidence_type: credible_press
+    date: '2026-11-16'
+    source_url: https://www.theguardian.com/society/2026/nov/16/ministers-to-end-palantir-contract-nhs-england-2029
+    notes: 'Federated Data Platform. The Guardian and the BBC (https://www.bbc.com/news/articles/cqvg27zpm8w8o) reported that the contract, in place since 2023, will be extended by two years instead of a 2027 break clause and is to end in 2029, when UK suppliers will be invited to bid. Government position as reported in the press, not a procurement-portal award notice. The blocked Metropolitan Police contract is not a customer: the October 2026 settlement did not reverse the block.'
+  research_notes: '2026-12-01 recheck added NHS England from government statements reported by The Guardian and the BBC. The Met/MOPAC dispute is under press and legal, not in this list. Older US entries are secondary contract summaries; re-verify on USAspending.gov.'
+  last_checked: '2026-12-01'
